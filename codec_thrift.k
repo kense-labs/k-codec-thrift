@@ -5,7 +5,7 @@ fn thrift_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc
 fn unsigned_value(s: const u8[:], p: i64&, width: i64, v: u64&) -> i64 {
     v = 0; var shift = 0;
     while shift < width {
-        if p == s.len { return 1; } let c = s[p]; if width - shift <= 7 && (c as i64) >= (1 << (width - shift)) { return 3; }
+        if p == s.len { return 1; } let c = s[p]; if width - shift <= 7 && (c as i64) >= (1 << (width - shift)) { break; }
         v |= ((c & 127) as u64) << shift; p += 1; if c < 128 { return 0; } shift += 7;
     }
     return 3;

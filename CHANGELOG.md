@@ -2,6 +2,14 @@
 
 All notable changes to `k-codec-thrift` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `write_varint`, `write_zigzag`, `write_field_header`, `write_bool_field`, `write_i32_field`, `write_binary_field`, and `write_struct_stop`.
+
+### Changed
+- Eliminated temporary `fields` heap allocation in `decode_struct` and added a single-byte fast path in `unsigned_value`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
